@@ -1,0 +1,97 @@
+.chatroom-btn {
+  cursor: pointer;
+  color: var(--black);
+  font-size: 1.5rem;
+  transition: color 0.3s ease, background 0.3s ease;
+  position: fixed;
+  border-radius: 100%;
+  top: 1rem;
+  right: 1rem;
+}
+
+/* In dark theme, ensure the chat icon (currentColor) is light */
+body.dark-theme .chatroom-btn {
+  color: var(--text-main);
+}
+
+.chatroom-btn:hover {
+  color: var(--orange);
+}
+
+#chatbox {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  top: 4rem;
+  right: 4rem;
+  width: 300px;
+  height: 300px;
+}
+
+#chatbox-header {
+  display: flex;
+  align-items: center;
+  border: solid 1px var(--light-grey);
+  background-color: var(--white);
+  border-radius: 12px 12px 0px 0px;
+  height: 20px;
+  padding: 8px;
+}
+
+#chatbox-header>p {
+  font-weight: bold;
+  margin: 0;
+}
+
+#chatbox-messages {
+  display: flex;
+  flex-direction: column;
+  flex: auto;
+  border: solid 1px var(--light-grey);
+  background-color: var(--white);
+  border-top: 0;
+  border-bottom: 0;
+  overflow-y: scroll;
+  padding: 8px;
+}
+
+.chat-msg {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.chat-msg>p {
+  margin: 0;
+  font-size: small;
+}
+
+.chat-msg-flags {
+  width: 16px;
+  height: 12px;
+}
+
+#chatbox-footer {
+  display: flex;
+  flex-direction: row;
+}
+
+#chat-input {
+  flex: auto;
+  border-radius: 0px 0px 0px 12px;
+  border: solid 1px var(--light-grey);
+  border-right: 0;
+  padding: 8px;
+}
+
+#chat-send-btn {
+  border-radius: 0px 0px 12px 0px;
+  border: solid 1px var(--dark-orange);
+  background-color: var(--orange);
+  color: var(--white);
+  transition: background 0.3s ease;
+}
+
+#chat-send-btn:hover {
+  background-color: var(--dark-orange);
+}

@@ -1,0 +1,16 @@
+body {
+  overflow: hidden;
+}
+
+#viewport {
+  image-rendering: pixelated;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: lightgray;
+  z-index: -100;
+}
+

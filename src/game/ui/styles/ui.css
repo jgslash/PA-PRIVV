@@ -1,0 +1,50 @@
+:root {
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s;
+
+  --dark-blue: #f3f5fa;
+  --light-blue: #d6deeb;
+  --orange: #fb9902;
+  --dark-orange: #c87a02;
+  --light-grey: #e0e3ea;
+  --dark-grey: #7a7a7a;
+  --black: #181c20;
+  --white: #f8f9fb;
+  --text-main: #181c20;
+  --text-secondary: #3a3f45;
+  font-size: 16px;
+}
+
+/* Use theme variables for page background/text so the whole app follows the theme */
+body {
+  background-color: var(--dark-blue);
+  color: var(--text-main);
+}
+
+body.dark-theme {
+  /* Dark surfaces */
+  --dark-blue: #0f172a;        /* page background */
+  --light-blue: #1f2937;       /* elevated background */
+  --orange: #fb9902;
+  --dark-orange: #c87a02;
+  --light-grey: #334155;       /* borders on dark */
+  --dark-grey: #94a3b8;        /* muted text/borders */
+  --black: #0b0f14;            /* deepest dark */
+  --white: #111827;            /* containers/buttons base on dark */
+  --text-main: #f1f5f9;        /* main text */
+  --text-secondary: #cbd5e1;   /* secondary text */
+}
+
+::-webkit-scrollbar-track {
+  background: 0;
+}
+
+.ui-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: solid 2px var(--light-grey);
+  background-color: var(--white);
+  color: var(--text-main); /* let SVGs using currentColor follow theme */
+  gap: 12px;
+  padding: 8px;
+}

@@ -1,0 +1,17 @@
+#info-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.info-box {
+  width: fit-content;
+}
+
+.info-box > p {
+  margin: 0;
+  font-size: large;
+}
