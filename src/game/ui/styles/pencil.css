@@ -1,0 +1,18 @@
+#pencil {
+  position: fixed;
+  bottom: 1.5rem; /* match #palette */
+  right: calc(1rem + 56px); /* 48px button + ~8px gap to sit left of palette */
+  z-index: 1000;
+}
+
+/* No custom active/closed overrides – use .palette-toggle-btn.open/.closed */
+/* Override palette's green glow for the pencil when open: simple white */
+.pencil-btn.open {
+  border-color: #ffffff !important;
+  box-shadow: none !important; /* no glow */
+  animation: none !important;
+  /* Do not change icon color; it will inherit default (black) for visibility */
+}
+
+/* SVG size aligns with palette button icon */
+.pencil-toggle-btn svg { width: 20px; height: 20px; }

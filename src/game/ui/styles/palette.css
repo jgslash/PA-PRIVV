@@ -1,0 +1,134 @@
+#palette {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  bottom: 1.5rem;
+  right: 1rem;
+  align-items: flex-end;
+}
+
+#plt-box {
+  border: 1px solid var(--dark-grey);
+  background-color: var(--white);
+  padding: 0.2rem;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+#plt-box.closing {
+  animation: fadeOut 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.plt-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.plt-colors {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  border: none;
+  margin: 0;
+  padding: 0;
+  transition: transform 0.1s ease;
+}
+
+.plt-colors:hover {
+  transform: scale(1.1);
+  z-index: 1;
+  position: relative;
+  box-shadow: 0 0 0 1px var(--dark-grey);
+}
+
+/* Selected color highlight */
+.plt-colors.selected {
+  outline: 2px solid var(--black);
+  box-shadow: 0 0 0 2px var(--white), 0 0 8px rgba(0,0,0,0.35);
+  transform: scale(1.08);
+}
+
+.palette-toggle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid;
+  background-color: var(--white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin-top: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  color: var(--black);
+}
+
+/* In dark theme, make the icon color light for visibility */
+body.dark-theme .palette-toggle-btn {
+  color: var(--text-main);
+}
+
+.palette-toggle-btn.closed {
+  border-color: #888;
+  box-shadow: 0 0 5px rgba(136, 136, 136, 0.5);
+  transition: all 0.3s ease;
+}
+
+.palette-toggle-btn.open {
+  border-color: #44ff44;
+  box-shadow: 
+    0 0 15px #44ff44,
+    0 0 30px rgba(68, 255, 68, 0.6),
+    inset 0 0 10px rgba(68, 255, 68, 0.4);
+  animation: glow 1.5s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 
+      0 0 10px #44ff44,
+      0 0 20px rgba(68, 255, 68, 0.6),
+      inset 0 0 8px rgba(68, 255, 68, 0.4);
+  }
+  to {
+    box-shadow: 
+      0 0 20px #44ff44,
+      0 0 40px rgba(68, 255, 68, 0.8),
+      inset 0 0 12px rgba(68, 255, 68, 0.6);
+  }
+}
+
+.palette-toggle-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.palette-toggle-btn:active {
+  transform: scale(0.95);
+}
+
